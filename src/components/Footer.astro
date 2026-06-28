@@ -1,0 +1,233 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L3 7V12C3 17.55 7.45 22 12 22C16.55 22 21 17.55 21 12V7L12 2Z" fill="url(#footer-logo-grad)" />
+          <path d="M12 6V18M8 10H16M9 14H15" stroke="white" stroke-width="2" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="footer-logo-grad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8" />
+              <stop offset="1" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="logo-text">
+          <span class="brand-name">Shitompel</span>
+          <span class="brand-sub">LAW FIRM</span>
+        </div>
+      </a>
+      <p class="brand-desc">
+        Firma hukum modern berdedikasi tinggi yang menghadirkan keadilan, integritas, dan solusi hukum strategis bagi klien korporat maupun perorangan.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h3 class="footer-title">Tautan Cepat</h3>
+      <ul>
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/about">Tentang Kami</a></li>
+        <li><a href="/practice-areas">Bidang Hukum</a></li>
+        <li><a href="/team">Tim Hukum</a></li>
+        <li><a href="/contact">Hubungi Kami</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h3 class="footer-title">Bidang Hukum</h3>
+      <ul>
+        <li><a href="/practice-areas">Hukum Pidana</a></li>
+        <li><a href="/practice-areas">Hukum Perdata</a></li>
+        <li><a href="/practice-areas">Hukum Korporasi</a></li>
+        <li><a href="/practice-areas">Hukum Keluarga</a></li>
+        <li><a href="/practice-areas">Ketenagakerjaan</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h3 class="footer-title">Kontak & Lokasi</h3>
+      <p class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <span>Jl. Bersamamu Terasa Lebih Indah No. 99, Jakarta</span>
+      </p>
+      <p class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span>+62 (21) 555-0199</span>
+      </p>
+      <p class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <span>info@shitompellaw.com</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-container">
+      <p>&copy; {currentYear} Shitompel Law Firm. All rights reserved.</p>
+      <p class="credit">Dibuat dengan Astro JS</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #0b0f19; /* Extra dark primary */
+    color: #94a3b8; /* Slate 400 */
+    padding: 80px 0 0 0;
+    font-size: 0.95rem;
+    border-top: 1px solid #1e293b;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+
+  @media (max-width: 992px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--color-white);
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #a78bfa;
+    letter-spacing: 0.15em;
+  }
+
+  .brand-desc {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .footer-title {
+    color: var(--color-white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    position: relative;
+    padding-bottom: 8px;
+  }
+
+  .footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 36px;
+    height: 2px;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-full);
+  }
+
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    color: #94a3b8;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+    display: inline-block;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-white);
+    transform: translateX(4px);
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.4;
+  }
+
+  .contact-icon {
+    width: 20px;
+    height: 20px;
+    color: #a78bfa;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid #1e293b;
+    padding: 30px 0;
+    font-size: 0.85rem;
+  }
+
+  .footer-bottom-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (max-width: 600px) {
+    .footer-bottom-container {
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+  }
+
+  .credit {
+    color: #64748b;
+  }
+</style>

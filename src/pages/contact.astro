@@ -1,0 +1,289 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<MainLayout title="Hubungi Kami | Konsultasi Hukum">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container header-container">
+      <span class="header-tag">Hubungi Kami</span>
+      <h1>Mulai <span class="text-gradient">Konsultasi Anda</span></h1>
+      <p class="header-desc">
+        Hubungi kami hari ini untuk menjadwalkan konsultasi awal gratis. Tim hukum kami siap mendengarkan dan mencari solusi terbaik untuk masalah Anda.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container contact-grid">
+      <!-- Contact Form -->
+      <div class="card contact-form-card">
+        <h2>Kirim Pesan</h2>
+        <p class="form-sub">Lengkapi formulir di bawah ini dan kami akan menghubungi Anda kembali dalam kurun waktu 24 jam kerja.</p>
+        
+        <form class="modern-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Pesan Anda berhasil terkirim! Tim kami akan segera menghubungi Anda.');">
+          <div class="form-group">
+            <label for="contact-name">Nama Lengkap</label>
+            <input type="text" id="contact-name" name="name" required placeholder="Masukkan nama lengkap Anda" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" required placeholder="nama@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="contact-phone">Nomor Telepon</label>
+              <input type="tel" id="contact-phone" name="phone" placeholder="e.g. 08123456789" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">Subjek Kasus/Kebutuhan</label>
+            <select id="contact-subject" name="subject" required>
+              <option value="" disabled selected>Pilih kategori hukum</option>
+              <option value="pidana">Hukum Pidana</option>
+              <option value="perdata">Hukum Perdata</option>
+              <option value="korporasi">Hukum Korporasi</option>
+              <option value="keluarga">Hukum Keluarga</option>
+              <option value="hki">Hak Kekayaan Intelektual (HKI)</option>
+              <option value="tenagakerja">Ketenagakerjaan</option>
+              <option value="lainnya">Lainnya / Umum</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Deskripsi Singkat Masalah Hukum</label>
+            <textarea id="contact-message" name="message" rows="5" required placeholder="Jelaskan secara ringkas kronologi atau pertanyaan hukum Anda..."></textarea>
+          </div>
+
+          <Button type="submit" variant="primary" class="submit-btn" id="contact-form-submit">Kirim Form Konsultasi</Button>
+        </form>
+      </div>
+
+      <!-- Contact Info & Map -->
+      <div class="contact-details">
+        <div class="card info-card">
+          <h3>Kantor Utama Kami</h3>
+          <div class="info-items">
+            <div class="info-item">
+              <span class="info-icon">📍</span>
+              <div>
+                <strong>Alamat Lengkap</strong>
+                <p>Jl. Bersamamu Terasa Lebih Indah No. 99, Jakarta Selatan, 12345</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">📞</span>
+              <div>
+                <strong>Telepon Resmi</strong>
+                <p>+62 (21) 555-0199</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">✉️</span>
+              <div>
+                <strong>Email Klien</strong>
+                <p>info@shitompellaw.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps Embed Card -->
+        <div class="card map-card">
+          <h3>Lokasi Peta</h3>
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15865.736021665806!2d106.816045!3d-6.2087634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e2e7740e53%3A0x1034f59e7943d664!2sJakarta!5e0!3m2!1sid!2sid!4v1680000000000!5m2!1sid!2sid" 
+              width="100%" 
+              height="250" 
+              style="border:0; border-radius:12px;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Peta Lokasi Kantor Shitompel Law Firm"
+              id="google-maps-iframe"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Page Header Styles */
+  .page-header {
+    background: var(--gradient-soft);
+    padding: 80px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-tag {
+    color: var(--color-secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .header-desc {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+  }
+
+  /* Contact Section Styles */
+  .contact-section {
+    padding: 100px 0;
+    background: var(--color-white);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 992px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .contact-form-card h2 {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+  }
+
+  .form-sub {
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+  }
+
+  /* Form Styling */
+  .modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    font-size: 0.95rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-secondary-light);
+    box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1);
+    background-color: var(--color-white);
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    padding: 16px 36px !important;
+  }
+
+  @media (max-width: 600px) {
+    .submit-btn {
+      width: 100%;
+      align-self: stretch;
+    }
+  }
+
+  /* Details Card */
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .info-card h3, .map-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+  }
+
+  .info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    font-size: 1.5rem;
+    background: rgba(109, 40, 217, 0.06);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+  }
+
+  .info-item strong {
+    font-size: 0.95rem;
+    color: var(--color-primary);
+  }
+
+  .info-item p {
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+
+  .map-container {
+    width: 100%;
+    overflow: hidden;
+  }
+</style>

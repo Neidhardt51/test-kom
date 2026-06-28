@@ -1,0 +1,230 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const team = [
+  {
+    name: "Shandy Shitomphel, S.H., M.H.",
+    role: "Managing Partner & Founder",
+    specialty: "Hukum Korporasi & Investasi",
+    bio: "Berpengalaman lebih dari 15 tahun mendampingi korporasi multinasional dalam transaksi bernilai tinggi dan restrukturisasi perusahaan.",
+    color: "var(--color-primary)"
+  },
+  {
+    name: "Haikal Shikenthung, S.H.",
+    role: "Senior Partner",
+    specialty: "Litigasi Pidana & Perdata",
+    bio: "Dikenal tajam dan taktis di persidangan. Memiliki rekam jejak sukses dalam menuntaskan perkara pidana khusus dan sengketa perdata skala besar.",
+    color: "var(--color-secondary)"
+  },
+  {
+    name: "Gaji Sitabrakpagar, S.H., LL.M.",
+    role: "Partner",
+    specialty: "Arbitrase & Sengketa Komersial",
+    bio: "Menyelesaikan gelar master di bidang Arbitrase Internasional. Ahli dalam merumuskan klausul kontrak dan negosiasi mediasi.",
+    color: "var(--color-primary-light)"
+  },
+  {
+    name: "Jeki Shitukanggaler, S.H.",
+    role: "Associate",
+    specialty: "Hak Kekayaan Intelektual",
+    bio: "Spesialis perlindungan merek dagang, paten, dan hak cipta. Membantu startup dan industri kreatif mengamankan aset non-fisik mereka.",
+    color: "var(--color-secondary-light)"
+  },
+  {
+    name: "Dapa Shitianglampu, S.H.",
+    role: "Associate",
+    specialty: "Hukum Ketenagakerjaan",
+    bio: "Berfokus pada harmonisasi hubungan industrial, audit regulasi ketenagakerjaan, serta pembelaan hak-hak pekerja secara adil.",
+    color: "#4f46e5"
+  },
+   {
+    name: "Iwan Shikikanjute, S.H.",
+    role: "Associate",
+    specialty: "Hukum Keterkanjutan",
+    bio: "Berfokus pada harmonisasi hubungan industrial, audit regulasi ketenagakerjaan, serta pembelaan hak-hak pekerja secara adil.",
+    color: "#4f46e5"
+  }
+];
+---
+
+<MainLayout title="Tim Hukum | Advokat & Konsultan Hukum">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container header-container">
+      <span class="header-tag">Advokat Kami</span>
+      <h1>Tim Hukum <span class="text-gradient">Profesional</span></h1>
+      <p class="header-desc">
+        Dipimpin oleh praktisi hukum berpengalaman tinggi yang berdedikasi penuh untuk membela hak-hak Anda dengan strategi hukum terbaik.
+      </p>
+    </div>
+  </section>
+
+  <!-- Team Grid Section -->
+  <section class="team-section">
+    <div class="container">
+      <div class="team-grid">
+        {
+          team.map((lawyer, index) => (
+            <div class="card team-card">
+              <!-- Custom Professional Styled Silhouette Placeholder -->
+              <div class="avatar-placeholder" style={`background: linear-gradient(135deg, ${lawyer.color}22 0%, ${lawyer.color}44 100%)`}>
+                <svg class="avatar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12Z" fill={lawyer.color} />
+                  <path d="M12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill={lawyer.color} />
+                </svg>
+                <div class="avatar-glow" style={`background: ${lawyer.color};`}></div>
+              </div>
+
+              <div class="team-info">
+                <h3>{lawyer.name}</h3>
+                <span class="team-role">{lawyer.role}</span>
+                <span class="team-specialty">{lawyer.specialty}</span>
+                <p class="team-bio">{lawyer.bio}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Page Header Styles */
+  .page-header {
+    background: var(--gradient-soft);
+    padding: 80px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-tag {
+    color: var(--color-secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .header-desc {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+  }
+
+  /* Team Section Styles */
+  .team-section {
+    padding: 100px 0;
+    background: var(--color-white);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  @media (max-width: 992px) {
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 650px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-placeholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+    border: 3px solid var(--color-white);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-normal);
+  }
+
+  .team-card:hover .avatar-placeholder {
+    transform: scale(1.08);
+  }
+
+  .avatar-icon {
+    width: 60px;
+    height: 60px;
+    opacity: 0.85;
+    z-index: 2;
+  }
+
+  .avatar-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity var(--transition-normal);
+    z-index: 1;
+  }
+
+  .team-card:hover .avatar-glow {
+    opacity: 0.2;
+  }
+
+  .team-info h3 {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .team-role {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .team-specialty {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-gray);
+    background: var(--color-light);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-bottom: 16px;
+    border: 1px solid var(--color-border);
+  }
+
+  .team-bio {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-gray);
+  }
+</style>

@@ -1,0 +1,367 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<MainLayout title="Beranda | Solusi Hukum Terpercaya & Berintegritas">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Firma Hukum Terkemuka</span>
+        <h1 class="hero-title">Keadilan Tanpa Batas, <br/><span class="text-gradient">Integritas Tanpa Kompromi</span></h1>
+        <p class="hero-desc">
+          Shitompel Law Firm hadir sebagai mitra hukum tepercaya untuk memberikan konsultasi, pembelaan, dan solusi hukum taktis. Kami berdedikasi melindungi hak hukum serta kelangsungan bisnis Anda dengan standar profesionalisme tertinggi.
+        </p>
+        <div class="hero-actions">
+          <Button href="/contact" variant="primary" id="hero-cta-consult">Konsultasi Gratis</Button>
+          <Button href="/practice-areas" variant="outline" id="hero-cta-practice">Lihat Layanan</Button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="isometric-canvas">
+          <div class="isometric-base"></div>
+          <div class="isometric-pillar pillar-1"></div>
+          <div class="isometric-pillar pillar-2"></div>
+          <div class="isometric-pillar pillar-3"></div>
+          <div class="isometric-scale-beam"></div>
+          <div class="isometric-scale-plate left"></div>
+          <div class="isometric-scale-plate right"></div>
+          <div class="floating-shield">🛡️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values Section -->
+  <section class="values-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nilai-Nilai Kami</span>
+        <h2>Komitmen Utama Shitompel Law Firm</h2>
+        <p>Tiga pilar utama yang mendasari setiap langkah hukum yang kami ambil untuk memastikan kepuasan dan perlindungan hukum bagi klien.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- Value 1 -->
+        <div class="card value-card">
+          <div class="value-icon-container">
+            <svg class="value-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3>Integritas Tinggi</h3>
+          <p>
+            Kami menjunjung tinggi etika profesi advokat dengan kejujuran mutlak. Transparansi dalam penanganan perkara adalah janji kami kepada setiap klien.
+          </p>
+        </div>
+
+        <!-- Value 2 -->
+        <div class="card value-card">
+          <div class="value-icon-container">
+            <svg class="value-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3>Profesionalisme Prima</h3>
+          <p>
+            Dikelola oleh tim pengacara berpengalaman dan ahli di bidangnya. Kami menganalisis kasus secara mendalam dan merumuskan strategi hukum yang presisi.
+          </p>
+        </div>
+
+        <!-- Value 3 -->
+        <div class="card value-card">
+          <div class="value-icon-container">
+            <svg class="value-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3>Berorientasi Solusi</h3>
+          <p>
+            Kami tidak hanya mengidentifikasi masalah, namun aktif memberikan solusi hukum kreatif, praktis, dan legal guna mengamankan kepentingan jangka panjang Anda.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner Section -->
+  <section class="cta-banner">
+    <div class="container cta-container">
+      <div class="cta-content">
+        <h2>Butuh Pendampingan Hukum Darurat?</h2>
+        <p>Tim advokat andalan kami siap mendampingi Anda kapan pun dan di mana pun kasus Anda bergulir. Hubungi kami sekarang untuk konsultasi awal gratis.</p>
+      </div>
+      <div class="cta-btn-wrapper">
+        <Button href="/contact" variant="primary" class="cta-btn" id="cta-banner-btn">Hubungi Sekarang</Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Hero Styles */
+  .hero-section {
+    position: relative;
+    padding: 120px 0 100px 0;
+    overflow: hidden;
+    background: var(--gradient-soft);
+  }
+
+  .hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-badge {
+    background: rgba(109, 40, 217, 0.08);
+    color: var(--color-secondary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(109, 40, 217, 0.15);
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    margin-bottom: 36px;
+    max-width: 600px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+  }
+
+  @media (max-width: 992px) {
+    .hero-container {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 60px;
+    }
+
+    .hero-content {
+      align-items: center;
+    }
+
+    .hero-actions {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-title {
+      font-size: 2.75rem;
+    }
+  }
+
+  /* Isometric Visual Graphics (Pure CSS Illustration) */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .isometric-canvas {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    perspective: 1000px;
+  }
+
+  .isometric-base {
+    position: absolute;
+    width: 260px;
+    height: 160px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    top: 100px;
+    left: 30px;
+    border-radius: 50%;
+    transform: rotateX(60deg) rotateZ(-30deg);
+    box-shadow: 0 30px 40px rgba(15, 23, 42, 0.15);
+  }
+
+  .isometric-pillar {
+    position: absolute;
+    width: 40px;
+    height: 140px;
+    background: linear-gradient(to right, #475569, #1e293b);
+    border-radius: 4px;
+    box-shadow: 10px 10px 20px rgba(15, 23, 42, 0.1);
+  }
+
+  .pillar-1 {
+    top: 50px;
+    left: 90px;
+    height: 120px;
+    background: linear-gradient(to right, var(--color-primary-light), var(--color-primary));
+  }
+
+  .pillar-2 {
+    top: 30px;
+    left: 140px;
+    height: 150px;
+    background: linear-gradient(to right, var(--color-secondary-light), var(--color-secondary));
+  }
+
+  .pillar-3 {
+    top: 60px;
+    left: 190px;
+    height: 100px;
+    background: linear-gradient(to right, #818cf8, var(--color-primary-light));
+  }
+
+  .floating-shield {
+    position: absolute;
+    font-size: 5rem;
+    top: 20px;
+    left: 120px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 15px 15px rgba(109, 40, 217, 0.3));
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  /* Values Section */
+  .values-section {
+    background: var(--color-white);
+    padding: 100px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 60px auto;
+  }
+
+  .section-tag {
+    color: var(--color-secondary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .section-header h2 {
+    font-size: 2.25rem;
+    margin-bottom: 20px;
+  }
+
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    height: 100%;
+  }
+
+  .value-icon-container {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    background: rgba(109, 40, 217, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-secondary);
+  }
+
+  .value-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* CTA Banner Styles */
+  .cta-banner {
+    padding: 80px 0;
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+  }
+
+  .cta-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-content h2 {
+    color: var(--color-white);
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .cta-content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    max-width: 700px;
+  }
+
+  .cta-btn-wrapper {
+    flex-shrink: 0;
+  }
+
+  /* Override CTA button to contrast beautifully */
+  .cta-btn {
+    background: var(--color-white) !important;
+    color: var(--color-primary) !important;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25) !important;
+    background: #f1f5f9 !important;
+  }
+
+  @media (max-width: 900px) {
+    .cta-container {
+      flex-direction: column;
+      text-align: center;
+      gap: 28px;
+    }
+    
+    .cta-btn-wrapper {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,232 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Button from '../components/Button.astro';
+
+const services = [
+  {
+    title: "Hukum Pidana",
+    icon: "⚖️",
+    desc: "Pendampingan hukum komprehensif mulai dari tingkat penyidikan kepolisian, kejaksaan, hingga pembelaan di persidangan Pengadilan Negeri.",
+    topics: ["Pidana Umum", "Pidana Khusus (Korupsi, Narkotika)", "Penyusunan Eksepsi & Pleidoi"]
+  },
+  {
+    title: "Hukum Perdata",
+    icon: "📜",
+    desc: "Penyelesaian sengketa kontrak bisnis, gugatan wanprestasi, gugatan perbuatan melawan hukum (PMH), eksekusi jaminan, dan sengketa lahan.",
+    topics: ["Sengketa Kontrak", "Gugatan PMH", "Arbitrase & Mediasi"]
+  },
+  {
+    title: "Hukum Korporasi",
+    icon: "🏢",
+    desc: "Layanan legalitas perusahaan mulai dari pendirian PT/CV, merger & akuisisi, legal audit, penyusunan kontrak komersial, hingga kepatuhan regulasi.",
+    topics: ["Legalitas & Perizinan", "Merger & Akuisisi", "Penyusunan Kontrak Bisnis"]
+  },
+  {
+    title: "Hukum Keluarga",
+    icon: "🏠",
+    desc: "Menangani sengketa warisan, pembagian harta bersama (gono-gini), gugatan perceraian, hak asuh anak, adopsi, dan pengesahan perkawinan.",
+    topics: ["Sengketa Waris", "Perceraian & Hak Asuh", "Harta Bersama"]
+  },
+  {
+    title: "Hak Kekayaan Intelektual (HKI)",
+    icon: "💡",
+    desc: "Pendaftaran merek dagang, hak cipta, paten, desain industri, serta penanganan kasus sengketa pelanggaran hak kekayaan intelektual.",
+    topics: ["Pendaftaran Merek & Paten", "Lisensi & Royalti", "Litigasi Pelanggaran HKI"]
+  },
+  {
+    title: "Hukum Ketenagakerjaan",
+    icon: "👷",
+    desc: "Penyelesaian perselisihan hubungan industrial (PHI), PHK sepihak, pembuatan peraturan perusahaan (PP/PKB), serta audit kepatuhan ketenagakerjaan.",
+    topics: ["Perselisihan Hubungan Industrial", "Perjanjian Kerja (PKWT/PKWTT)", "Penyusunan PP & PKB"]
+  }
+];
+---
+
+<MainLayout title="Bidang Hukum | Layanan & Keahlian">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container header-container">
+      <span class="header-tag">Keahlian Kami</span>
+      <h1>Spesialisasi <span class="text-gradient">Bidang Hukum</span></h1>
+      <p class="header-desc">
+        Kami menawarkan layanan hukum berspesialisasi tinggi guna menuntaskan masalah hukum Anda secara strategis, efektif, dan profesional.
+      </p>
+    </div>
+  </section>
+
+  <!-- Grid Section -->
+  <section class="practice-areas-section">
+    <div class="container">
+      <div class="grid grid-3">
+        {
+          services.map((service) => (
+            <div class="card practice-card">
+              <div class="practice-header">
+                <span class="practice-icon">{service.icon}</span>
+                <h3>{service.title}</h3>
+              </div>
+              <p class="practice-desc">{service.desc}</p>
+              <div class="practice-divider"></div>
+              <ul class="practice-topics">
+                {service.topics.map((topic) => (
+                  <li>
+                    <span class="bullet">✦</span> {topic}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Footer Callout -->
+      <div class="practice-callout card glass-panel">
+        <div class="callout-text">
+          <h3>Apakah Kasus Anda Tidak Tertera Di Sini?</h3>
+          <p>
+            Jangan ragu untuk menghubungi kami. Tim kami memiliki jaringan ahli hukum yang luas yang siap menganalisis segala bentuk perkara hukum yang Anda hadapi.
+          </p>
+        </div>
+        <Button href="/contact" variant="primary" id="practice-callout-btn">Diskusikan Kasus Anda</Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Page Header Styles */
+  .page-header {
+    background: var(--gradient-soft);
+    padding: 80px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-tag {
+    color: var(--color-secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .header-desc {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+  }
+
+  /* Practice Areas Grid */
+  .practice-areas-section {
+    padding: 100px 0;
+    background: var(--color-white);
+  }
+
+  .practice-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    align-items: flex-start;
+  }
+
+  .practice-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .practice-icon {
+    font-size: 2.25rem;
+    background: rgba(109, 40, 217, 0.06);
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .practice-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .practice-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex-grow: 1;
+  }
+
+  .practice-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--color-border);
+    margin-bottom: 20px;
+  }
+
+  .practice-topics {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .practice-topics li {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bullet {
+    color: var(--color-secondary-light);
+    font-size: 0.75rem;
+  }
+
+  /* Practice Callout Card */
+  .practice-callout {
+    margin-top: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(109, 40, 217, 0.1);
+    box-shadow: var(--shadow-primary);
+  }
+
+  .callout-text h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .callout-text p {
+    font-size: 1rem;
+    max-width: 700px;
+  }
+
+  @media (max-width: 900px) {
+    .practice-callout {
+      flex-direction: column;
+      text-align: center;
+      gap: 28px;
+    }
+  }
+</style>

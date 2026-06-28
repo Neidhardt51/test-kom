@@ -1,0 +1,262 @@
+---
+import Button from './Button.astro';
+
+const pathname = new URL(Astro.request.url).pathname;
+const currentPath = pathname.replace(/\/$/, ""); // remove trailing slash
+
+const navItems = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Tentang Kami', href: '/about' },
+  { name: 'Bidang Hukum', href: '/practice-areas' },
+  { name: 'Tim Hukum', href: '/team' },
+  { name: 'Hubungi Kami', href: '/contact' }
+];
+---
+
+<header class="site-header">
+  <div class="container header-container">
+    <a href="/" class="logo" id="logo-link">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L3 7V12C3 17.55 7.45 22 12 22C16.55 22 21 17.55 21 12V7L12 2Z" fill="url(#logo-grad)" />
+        <path d="M12 6V18M8 10H16M9 14H15" stroke="white" stroke-width="2" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="logo-grad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4338ca" />
+            <stop offset="1" stop-color="#7c3aed" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="logo-text">
+        <span class="brand-name">Shitompel</span>
+        <span class="brand-sub">LAW FIRM</span>
+      </div>
+    </a>
+
+    <!-- Simple Navigation (Responsive list, burger could be pure CSS using hidden checkbox) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="menu-btn" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav-menu">
+      <ul class="nav-list">
+        {
+          navItems.map((item) => {
+            const isHome = item.href === '/';
+            // Match exactly or starting with (to handle trailing slash vs root)
+            const isActive = isHome ? currentPath === '' : currentPath.startsWith(item.href);
+            return (
+              <li class="nav-item">
+                <a 
+                  href={item.href} 
+                  class={`nav-link ${isActive ? 'active' : ''}`}
+                  id={`nav-link-${item.name.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {item.name}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <div class="header-cta">
+        <Button href="/contact" variant="primary" id="header-cta-btn">Konsultasi</Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+    display: flex;
+    align-items: center;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    filter: drop-shadow(0 4px 6px rgba(109, 40, 217, 0.15));
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--color-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-sub {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    letter-spacing: 0.15em;
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-dark);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    background: var(--gradient-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-fast);
+    border-radius: 2px;
+  }
+
+  .nav-link:hover {
+    color: var(--color-secondary);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-link.active {
+    color: var(--color-secondary-light);
+    font-weight: 600;
+  }
+
+  .nav-link.active::after {
+    transform: scaleX(1);
+    background: var(--gradient-accent);
+  }
+
+  /* Hamburger Menu (Pure CSS) */
+  .menu-toggle {
+    display: none;
+  }
+
+  .menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 25px;
+    height: 2.5px;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+  }
+
+  @media (max-width: 900px) {
+    .menu-btn {
+      display: flex;
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100vh;
+      background: var(--color-white);
+      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 100px 32px 40px;
+      transition: right var(--transition-normal);
+      gap: 32px;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-link {
+      font-size: 1.1rem;
+      display: block;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.02);
+    }
+
+    .nav-link.active {
+      background: rgba(109, 40, 217, 0.05);
+    }
+
+    .nav-link::after {
+      display: none;
+    }
+
+    .menu-toggle:checked ~ .nav-menu {
+      right: 0;
+    }
+
+    /* Transform hamburger into Close (X) */
+    .menu-toggle:checked ~ .menu-btn span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle:checked ~ .menu-btn span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle:checked ~ .menu-btn span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+  }
+</style>

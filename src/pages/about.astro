@@ -1,0 +1,247 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Tentang Kami | Profil & Visi Misi">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container header-container">
+      <span class="header-tag">Profil Firma</span>
+      <h1>Mengenal <span class="text-gradient">Shitompel Law Firm</span></h1>
+      <p class="header-desc">Kombinasi antara keahlian hukum mendalam, kepatuhan etika, dan dedikasi penuh untuk melindungi hak hukum serta bisnis Anda.</p>
+    </div>
+  </section>
+
+  <!-- History & Story Section -->
+  <section class="story-section">
+    <div class="container story-grid">
+      <div class="story-content">
+        <h2>Sejarah & Komitmen Kami</h2>
+        <p class="lead-text">
+          Didirikan dengan komitmen kuat untuk memfasilitasi keadilan yang adil dan transparan, Shitompel Law Firm telah bertumbuh pesat menjadi salah satu penasihat hukum paling terpercaya di Indonesia.
+        </p>
+        <p>
+          Perjalanan kami dimulai dari keinginan sederhana: meruntuhkan stigma bahwa hukum adalah labirin yang menakutkan bagi masyarakat umum dan korporat. Melalui kerja keras, akuntabilitas tanpa batas, dan strategi hukum yang taktis, kami berhasil membantu ratusan klien individu maupun entitas bisnis multinasional dalam menavigasi kompleksitas regulasi hukum di Indonesia.
+        </p>
+        <p>
+          Kami memadukan pendekatan hukum konvensional yang kokoh dengan cara kerja digital modern, memastikan setiap klien mendapatkan pembaruan kasus secara berkala, komunikasi yang efisien, dan representasi yang prima di dalam maupun di luar pengadilan.
+        </p>
+      </div>
+      <div class="story-visual-card">
+        <div class="decorative-blob"></div>
+        <div class="card glass-panel stats-card">
+          <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Tingkat Kepuasan Klien</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Kasus Selesai</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">15+</span>
+            <span class="stat-label">Tahun Pengalaman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission Section -->
+  <section class="vision-mission-section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card vision-card">
+          <div class="card-icon">👁️</div>
+          <h2>Visi Kami</h2>
+          <p>
+            Menjadi firma hukum terkemuka yang diakui secara nasional atas komitmen absolut terhadap integritas profesi, efisiensi penanganan kasus, serta solusi hukum inovatif yang mampu memberikan rasa aman berkelanjutan bagi setiap mitra dan klien.
+          </p>
+        </div>
+
+        <div class="card mission-card">
+          <div class="card-icon">🚀</div>
+          <h2>Misi Kami</h2>
+          <ul>
+            <li>
+              <strong>Layanan Hukum Prima:</strong> Memberikan pendampingan hukum adaptif yang didesain secara khusus sesuai kebutuhan spesifik setiap klien.
+            </li>
+            <li>
+              <strong>Etika & Transparansi:</strong> Menjunjung tinggi kode etik advokat dan menjamin keterbukaan penuh atas status serta estimasi hasil perkara.
+            </li>
+            <li>
+              <strong>Edukasi Hukum:</strong> Membantu klien memahami hak-hak hukum mereka agar mampu mengambil keputusan bisnis dan pribadi secara cerdas dan legal.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Page Header Styles */
+  .page-header {
+    background: var(--gradient-soft);
+    padding: 80px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-tag {
+    color: var(--color-secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .header-desc {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+  }
+
+  /* Story Section */
+  .story-section {
+    padding: 100px 0;
+    background: var(--color-white);
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .story-content h2 {
+    font-size: 2.25rem;
+    margin-bottom: 24px;
+  }
+
+  .story-content p {
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .lead-text {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  .story-visual-card {
+    position: relative;
+    padding: 20px;
+  }
+
+  /* Decorative backdrop elements */
+  .decorative-blob {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: var(--gradient-accent);
+    filter: blur(50px);
+    opacity: 0.15;
+    top: 50px;
+    left: 50px;
+    z-index: 0;
+    border-radius: 50%;
+  }
+
+  .stats-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-primary);
+    padding: 40px;
+    border: 1px solid rgba(109, 40, 217, 0.1);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 992px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  /* Vision & Mission Section */
+  .vision-mission-section {
+    padding: 100px 0;
+    background: var(--color-light);
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  .vision-card h2, .mission-card h2 {
+    font-size: 1.75rem;
+    margin-bottom: 20px;
+  }
+
+  .vision-card p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .mission-card ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mission-card li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--color-gray);
+  }
+
+  .mission-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-secondary);
+    font-weight: bold;
+  }
+</style>
